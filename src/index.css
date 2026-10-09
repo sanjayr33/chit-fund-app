@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Professional business/accounting UI — flat surfaces, hairline borders,
+ * a single restrained blue accent, minimal shadows, dense legible layout.
+ * Modelled on real fund/accounting software (Tally / Zoho Books / QuickBooks),
+ * deliberately NOT flashy.
+ */
+:root {
+  --bg:        #f1f3f6;   /* app background */
+  --surface:   #ffffff;   /* cards, panels */
+  --border:    #dfe3e8;   /* hairline borders */
+  --text:      #1b2330;   /* primary text */
+  --text-soft: #5b6472;   /* secondary text */
+  --primary:   #1f5fd1;   /* accent blue */
+  --primary-d: #1a4fb0;
+  --ring:      rgba(31, 95, 209, 0.16);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, unobtrusive scrollbars like desktop business apps */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #cfd5de; border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #b6bdc8; background-clip: content-box; }
+
+/* A single, subtle fade-in — nothing flashy */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fadeIn 0.18s ease both; }
+
+/* Skeleton loading (quiet) */
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, #eef1f5 25%, #e4e8ee 37%, #eef1f5 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in, .skeleton { animation: none !important; }
+}
+
+/* Print styles for receipts */
+@media print {
+  body * { visibility: hidden; }
+  .printable, .printable * { visibility: visible; }
+  .printable { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+}

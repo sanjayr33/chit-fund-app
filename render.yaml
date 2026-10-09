@@ -1,0 +1,35 @@
+# Render Blueprint — FREE plan (DEMO ONLY)
+# -----------------------------------------
+# ⚠️ The free plan has NO persistent disk. The SQLite database is stored on an
+# ephemeral filesystem and is WIPED on every deploy, restart, and sleep. All
+# data (customers, groups, payments) is LOST regularly. Use this for a demo
+# only — NOT for real business data. For real use, switch to the Starter plan
+# with a persistent disk (see render.starter.yaml notes in the chat).
+#
+# Deploy: push to Git, then Render → "New +" → "Blueprint" → pick the repo.
+
+services:
+  - type: web
+    name: chit-fund-demo
+    runtime: node
+    plan: free
+    region: singapore        # pick the region closest to you
+    branch: main
+
+    # Build the client + server, then seed a fresh DB. Because the free disk is
+    # ephemeral, we re-seed on every build so the app always has its tables and
+    # demo logins (admin/staff/agent) available.
+    buildCommand: npm install --include=dev && npm run build && npm run db:setup
+    startCommand: npm start
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # DB on the ephemeral local path (lost on restart/sleep — demo only).
+      - key: DB_FILE
+        value: ./database/chit_fund.db
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: JWT_SECRET
+        generateValue: true
