@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Chit Fund Management System — role-based web app (Admin, Staff, Field Agent) for administering a chit fund business.",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "tsx watch server/index.ts",

@@ -26,6 +26,9 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # Pin Node so better-sqlite3's native binary matches the runtime
+      - key: NODE_VERSION
+        value: 22.11.0
       # DB on the ephemeral local path (lost on restart/sleep — demo only).
       - key: DB_FILE
         value: ./database/chit_fund.db
